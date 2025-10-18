@@ -1,0 +1,53 @@
+laboratorio 3.1 
+
+sudo nano /etc/default/grub: editar grub 
+sudo update-grub: actualizar grub 
+sudo reboot: reiniciar el sistema 
+
+laboratorio 3.2 
+
+nano: editar los script
+chmod +x: dar permiso 
+./script: ver el script
+
+Script1 backup_home.sh
+
+#!/bin/bash
+
+USUARIO=$(whoami)
+FECHA=$(date +"%d-%m-%Y_%H-%M")
+DESTINO="/home/$USUARIO/backups"
+
+mkdir -p "$DESTINO"
+
+ARCHIVO="backup_${FECHA}.tar.gz"
+
+tar -czvf "$DESTINO/$ARCHIVO" "/home/$USUARIO"
+
+echo "Backup completado: $DESTINO/$ARCHIVO"
+
+script2 ifconfig.sh
+
+#!/bin/bash
+
+USUARIO=$(whoami)
+ESCRITORIO="/home/$USUARIO/Escritorio"
+
+read -p "Introduce el nombre que deseas para el archivo (sin extensión): " NOMBRE
+
+ARCHIVO="$ESCRITORIO/${NOMBRE}.txt"
+
+ifconfig > "$ARCHIVO"
+
+echo "Archivo creado: $ARCHIVO"
+
+laboratorio 3.3
+
+ip a s: ver ip 
+ping 2.2.2.2: hacer ping a una ip 
+ssh usuario@ip: conectarse via ssh 
+mkdir ssh: crear carpeta 
+nano ~/.ssh/authorized_keys: crear carpeta y editar para agregarle la contraseña publica 
+ssh-keygen: crear llaves publica y privada 
+type +la ruta: para ver nuestra llave publica cuando windows no permita verla de manera grafica 
+exit: salir de maquina 
